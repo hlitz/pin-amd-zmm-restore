@@ -24,15 +24,16 @@ leftover bytes to memory.
 
 | CPU | PIN 4.3 (pin-4.3-99850, from SDE 10.13.1) | PIN 4.4 (pin-4.4-99977) |
 |---|---|---|
-| AMD EPYC 9V74 (Zen4) | FAIL (6/6 runs) | FAIL (6/6 runs) |
+| AMD EPYC 9V74 (Zen4) | FAIL (6/6 runs) | FAIL (8/8 runs) |
 | AMD EPYC 9V45 (Zen5) | FAIL (2/2 runs) | FAIL (2/2 runs) |
-| Intel Xeon 6975P-C | PASS | PASS |
+| Intel Xeon 6975P-C / 6973P-C | PASS | PASS |
 | Intel Xeon Gold 6242R | PASS | PASS |
 | AMD EPYC 7763 (Zen3, no AVX-512) | n/a (test skipped) | n/a (test skipped) |
 
-The AMD and 6975P-C machines were GitHub Actions `ubuntu-latest` runners
-`PIN_SupportsProcessorState(PROCESSOR_STATE_ZMM)` returns 1 on
-all AVX-512 machines.
+All machines except the 6242R were GitHub Actions `ubuntu-latest` runners
+(Ubuntu 26.04.1 LTS). Some 9V74 runners do not expose AVX-512 to the VM;
+there the test is skipped. `PIN_SupportsProcessorState(PROCESSOR_STATE_ZMM)`
+returns 1 on all AVX-512 machines.
 
 ## Files
 
@@ -100,7 +101,7 @@ system, and the full name of the Pin kit.
      halves and zmm16-19 on AMD Zen4/Zen5"
    - the Pin kit names: `pin-external-4.4-99977-g54fbb8814-gcc-linux` and the
      PIN 4.3 kit from `sde-external-10.13.1-2026-07-28-lin`
-   - the OS release (`lsb_release -d`), gcc version (`gcc --version`), and CPU models
+   - the OS (Ubuntu 26.04.1 LTS on the runners), gcc version (`gcc --version`), and CPU models
      from the Results table
    - the command line (`./run.sh <kit>`) with expected and actual output, as
      above
