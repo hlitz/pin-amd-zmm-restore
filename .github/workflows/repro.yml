@@ -1,0 +1,13 @@
+name: repro
+on: [push, workflow_dispatch]
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sL https://software.intel.com/sites/landingpage/pintool/downloads/pin-external-4.4-99977-g54fbb8814-gcc-linux.tar.gz | tar xz
+      - run: lsb_release -d; gcc --version | head -1; ./run.sh pin-external-4.4-99977-g54fbb8814-gcc-linux
